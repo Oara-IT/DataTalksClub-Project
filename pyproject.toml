@@ -1,0 +1,15 @@
+[project]
+name = "credit-risk-pipeline"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "google-cloud-storage>=3.18.2",
+    "kaggle>=2.2.5",
+    "python-dotenv>=1.2.4",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
