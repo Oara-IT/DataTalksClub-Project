@@ -29,3 +29,6 @@ src/transform/target/
 src/transform/dbt_packages/
 src/transform/logs/
 profiles.yml
+
+#--Notebooks--
+*.ipynb

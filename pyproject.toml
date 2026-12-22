@@ -5,12 +5,15 @@ requires-python = ">=3.12"
 dependencies = [
     "google-cloud-storage>=3.18.2",
     "kaggle>=2.2.5",
+    "pyspark>=4.3.0",
     "python-dotenv>=1.2.4",
     "six>=1.17.0",
 ]
 
 [dependency-groups]
 dev = [
+    "ipykernel>=7.4.0",
+    "notebook>=7.7.0",
     "pytest>=9.2.0",
     "ruff>=0.17.8",
 ]
