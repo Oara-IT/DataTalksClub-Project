@@ -1,0 +1,107 @@
+{
+  "type": "struct",
+  "fields": [
+    {
+      "name": "SK_ID_CURR",
+      "type": "integer",
+      "nullable": true,
+      "metadata": {}
+    },
+    {
+      "name": "SK_ID_BUREAU",
+      "type": "integer",
+      "nullable": true,
+      "metadata": {}
+    },
+    {
+      "name": "CREDIT_ACTIVE",
+      "type": "string",
+      "nullable": true,
+      "metadata": {}
+    },
+    {
+      "name": "CREDIT_CURRENCY",
+      "type": "string",
+      "nullable": true,
+      "metadata": {}
+    },
+    {
+      "name": "DAYS_CREDIT",
+      "type": "integer",
+      "nullable": true,
+      "metadata": {}
+    },
+    {
+      "name": "CREDIT_DAY_OVERDUE",
+      "type": "integer",
+      "nullable": true,
+      "metadata": {}
+    },
+    {
+      "name": "DAYS_CREDIT_ENDDATE",
+      "type": "double",
+      "nullable": true,
+      "metadata": {}
+    },
+    {
+      "name": "DAYS_ENDDATE_FACT",
+      "type": "double",
+      "nullable": true,
+      "metadata": {}
+    },
+    {
+      "name": "AMT_CREDIT_MAX_OVERDUE",
+      "type": "double",
+      "nullable": true,
+      "metadata": {}
+    },
+    {
+      "name": "CNT_CREDIT_PROLONG",
+      "type": "integer",
+      "nullable": true,
+      "metadata": {}
+    },
+    {
+      "name": "AMT_CREDIT_SUM",
+      "type": "double",
+      "nullable": true,
+      "metadata": {}
+    },
+    {
+      "name": "AMT_CREDIT_SUM_DEBT",
+      "type": "double",
+      "nullable": true,
+      "metadata": {}
+    },
+    {
+      "name": "AMT_CREDIT_SUM_LIMIT",
+      "type": "double",
+      "nullable": true,
+      "metadata": {}
+    },
+    {
+      "name": "AMT_CREDIT_SUM_OVERDUE",
+      "type": "double",
+      "nullable": true,
+      "metadata": {}
+    },
+    {
+      "name": "CREDIT_TYPE",
+      "type": "string",
+      "nullable": true,
+      "metadata": {}
+    },
+    {
+      "name": "DAYS_CREDIT_UPDATE",
+      "type": "integer",
+      "nullable": true,
+      "metadata": {}
+    },
+    {
+      "name": "AMT_ANNUITY",
+      "type": "double",
+      "nullable": true,
+      "metadata": {}
+    }
+  ]
+}

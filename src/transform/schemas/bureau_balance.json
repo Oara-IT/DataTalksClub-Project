@@ -1,0 +1,23 @@
+{
+  "type": "struct",
+  "fields": [
+    {
+      "name": "SK_ID_BUREAU",
+      "type": "integer",
+      "nullable": true,
+      "metadata": {}
+    },
+    {
+      "name": "MONTHS_BALANCE",
+      "type": "integer",
+      "nullable": true,
+      "metadata": {}
+    },
+    {
+      "name": "STATUS",
+      "type": "string",
+      "nullable": true,
+      "metadata": {}
+    }
+  ]
+}

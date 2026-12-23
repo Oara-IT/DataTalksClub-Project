@@ -32,3 +32,6 @@ profiles.yml
 
 #--Notebooks--
 *.ipynb
+
+# --- Schemas (safe to commit) ---
+!src/transform/schemas/*.json
