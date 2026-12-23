@@ -5,12 +5,16 @@ Run from the project root:
 """
 import json
 import logging
+import os
 
+from dotenv import load_dotenv
+from google.cloud import storage
 from pyspark.sql import DataFrame, SparkSession
 from pyspark.sql import functions as F
 from pyspark.sql.types import StructType
 
 from cleaning import clean_table
+from gcs_sync import download_if_needed, replace_folder
 from save_schemas import RAW_DIR, ROOT, SCHEMA_DIR, TABLES
 
 SILVER_DIR = ROOT / "data" / "silver"
@@ -55,6 +59,12 @@ def build_silver_table(spark: SparkSession, table: str) -> None:
 
 
 def main() -> None:
+    load_dotenv()  # reads GCP_PROJECT_ID and GOOGLE_APPLICATION_CREDENTIALS from .env
+    project_id = os.environ["GCP_PROJECT_ID"]
+    client = storage.Client(project=project_id)
+    bronze_bucket = client.bucket(f"bronze-{project_id}")
+    silver_bucket = client.bucket(f"silver-{project_id}")
+
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     logging.getLogger("py4j").setLevel(logging.WARNING)
     spark = (
@@ -63,9 +73,12 @@ def main() -> None:
         .getOrCreate()
     )
     for table in TABLES:
+        name = table.lower()
+        csv_name = f"{table}.csv"
+        download_if_needed(bronze_bucket, f"home_credit/raw/{csv_name}", RAW_DIR / csv_name)
         build_silver_table(spark, table)
+        replace_folder(silver_bucket, SILVER_DIR / name, f"home_credit/{name}")
     spark.stop()
-
 
 if __name__ == "__main__":
     main()
